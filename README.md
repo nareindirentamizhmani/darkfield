@@ -114,7 +114,7 @@ DarkField is free software, licensed under the **GNU General Public License v3.0
 
 The project is an independent, clean-room implementation. It is not affiliated with, endorsed by, or derived from the source code of any other astrophotography product.
 
-The splash photograph of the Rosette Nebula (NGC 2237) is © the photographer and is **not** covered by the GPL. Forks should replace it with their own image.
+The splash photograph of the Rosette Nebula (NGC 2237) is © Narein, all rights reserved. It is **not** covered by the GPL. Forks should replace it with their own image.
 
 ---
 
