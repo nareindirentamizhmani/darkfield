@@ -6,3 +6,4 @@ true/
 .DS_Store
 __pycache__/
 .impeccable/hook.cache.json
+research/
