@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/guide/DarkField-User-Guide.html"
+        ],
+        "createdAt": "2026-11-29T20:17:04.585Z",
+        "reason": "L72 is the full-bleed print cover; its text block is absolutely positioned 22mm inside the page edges (checked in the rendered PDF)"
+      }
+    ]
+  }
+}

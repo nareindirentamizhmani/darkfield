@@ -1,0 +1,2 @@
+// Embedded into darkfield.exe by CI (rc.exe -> .res -> link-arg); no build.rs / extra crate needed.
+1 ICON "../../assets/brand/icon.ico"

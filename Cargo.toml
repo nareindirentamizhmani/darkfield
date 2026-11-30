@@ -1,0 +1,29 @@
+[package]
+name = "darkfield"
+version = "0.2.0-beta.1"
+edition = "2024"
+license = "GPL-3.0-only"
+repository = "https://github.com/nareindirentamizhmani/darkfield"
+description = "DarkField: free, open-source astrophotography processor"
+
+[dependencies]
+eframe = "0.37"
+rayon = "1.12"
+rfd = "0.18"
+pollster = "1"
+roxmltree = "0.21"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff"] }
+tiff = "0.11"
+png = "0.18"
+flate2 = "1.1"
+ab_glyph = "0.2"
+ruzstd = "0.8"
+
+# Distribution builds (packaging/, CI release). Kept separate from `release` so dev/test rebuilds stay fast.
+# Measured on M-series, clean build: release 43 s / 17.2 MB; dist (thin LTO, cu=1, strip) 66 s / 11.9 MB;
+# fat LTO was 117 s / 10.3 MB, not worth it. panic stays "unwind": worker threads rely on unwinding.
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = true

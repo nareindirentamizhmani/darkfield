@@ -1,0 +1,8 @@
+target/
+testdata/
+dist/
+true/
+.claude/
+.DS_Store
+__pycache__/
+.impeccable/hook.cache.json

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DarkField User Guide</title>
+<style>
+@font-face { font-family: "Ubuntu"; src: url("Ubuntu-Light.ttf"); font-weight: 300; }
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+@page :first { margin: 0; }
+:root {
+  --ink: #1d2026; --ink2: #4b515c; --ink3: #737a86; --rule: #e3e1dc;
+  --paper: #ffffff; --copper: #c8553d; --copper-dk: #9e3d29; --tint: #f6e7e1;
+  --night: #0d0e11;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; font: 10.4pt/1.55 "Ubuntu", "Avenir Next", "Segoe UI", Helvetica, sans-serif; color: var(--ink); font-weight: 300; }
+h1, h2, h3 { font-weight: 300; color: var(--ink); line-height: 1.2; }
+h2 { font-size: 22pt; margin: 0 0 4mm; letter-spacing: -0.01em; }
+h3 { font-size: 12.5pt; margin: 6mm 0 1.5mm; color: var(--copper-dk); }
+p { margin: 0 0 2.6mm; }
+b, strong { font-weight: 400; color: #000; }
+code, kbd { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.8pt; background: #efece6; padding: 0.3mm 1.2mm; border-radius: 1mm; }
+a { color: var(--copper-dk); }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin: 0 0 1.2mm; }
+
+/* cover */
+.cover { height: 296mm; overflow: hidden; background: var(--night) url("img/splash.png") center 34% / 100% auto no-repeat; color: #e4e6ea; position: relative; page-break-after: always; }
+.cover .foot { position: absolute; left: 22mm; right: 22mm; bottom: 26mm; }
+.cover .kicker { font-size: 10pt; letter-spacing: 0.22em; text-transform: uppercase; color: #e07a5f; margin-bottom: 4mm; }
+.cover h1 { color: #e4e6ea; font-size: 38pt; margin: 0 0 3mm; letter-spacing: -0.02em; }
+.cover .sub { color: #a3a8b1; font-size: 13pt; max-width: 140mm; }
+.cover .ver { margin-top: 12mm; color: #8f959f; font-size: 9pt; border-top: 0.3mm solid #2b2f37; padding-top: 4mm; }
+
+/* chapters */
+.chapter { page-break-before: always; }
+.chapter-head { display: flex; align-items: baseline; gap: 5mm; border-bottom: 0.4mm solid var(--copper); padding-bottom: 2.5mm; margin-bottom: 4mm; }
+.chapter-head .n { font-size: 30pt; color: var(--copper); line-height: 1; }
+.chapter-head h2 { margin: 0; }
+.chapter-head .what { margin-left: auto; color: var(--ink3); font-size: 9.5pt; }
+.lede { font-size: 11.6pt; color: var(--ink2); margin-bottom: 5mm; max-width: 160mm; }
+
+figure { margin: 4mm 0 5mm; page-break-inside: avoid; }
+figure img { width: 100%; max-height: 98mm; object-fit: contain; object-position: left top; border-radius: 2mm; display: block; }
+figure { width: 148mm; }
+.pair figure { width: auto; }
+figcaption { font-size: 8.8pt; color: var(--ink3); margin-top: 1.8mm; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+
+.card { border: 0.3mm solid var(--rule); border-radius: 2mm; padding: 2.4mm 4mm; margin: 0 0 2.4mm; background: #fff; page-break-inside: avoid; }
+.card h3.ch { color: var(--ink); margin: 0 0 1mm; font-weight: 400; font-size: 10.8pt; }
+.card p { margin: 0; color: var(--ink2); }
+.tip, .warn { border-left: 1mm solid var(--copper); background: var(--tint); padding: 2.5mm 4mm; margin: 3mm 0 4mm; border-radius: 0 1.5mm 1.5mm 0; page-break-inside: avoid; }
+.warn { border-color: #d0892f; background: #fbf0e0; }
+.tip strong, .warn strong { display: block; margin-bottom: 0.6mm; font-weight: 400; }
+
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.4pt; page-break-inside: avoid; }
+th, td { text-align: left; padding: 1.8mm 2.5mm; border-bottom: 0.25mm solid var(--rule); vertical-align: top; }
+th { font-weight: 400; color: var(--ink3); font-size: 8.6pt; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.toc { columns: 2; column-gap: 10mm; margin-top: 4mm; }
+.toc div { break-inside: avoid; margin-bottom: 2.4mm; }
+.toc .n { color: var(--copper); display: inline-block; width: 7mm; }
+.steps-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2mm; margin: 4mm 0 6mm; }
+.steps-strip div { flex: 1 1 0; min-width: 0; border: 0.3mm solid var(--rule); border-radius: 1.5mm; padding: 2mm 2.5mm; background: #fff; font-size: 8.8pt; color: var(--ink2); }
+.steps-strip b { display: block; color: var(--copper-dk); font-size: 10pt; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="foot">
+    <div class="kicker">User guide</div>
+    <h1>DarkField</h1>
+    <div class="sub">From raw frames to a finished astrophotograph. An open-source astrophotography processor for the community.</div>
+    <div class="ver">Version 0.2.0 beta 1 &nbsp;·&nbsp; macOS and Windows &nbsp;·&nbsp; November 2026</div>
+  </div>
+</section>
+
+<section>
+  <h2>Welcome</h2>
+  <p class="lede">DarkField turns the frames from your camera into a finished picture. It walks you through six steps in the order astrophotographers work. Each step shows the controls that matter up front; the expert settings sit under <b>Advanced</b>, so you can start simple and dig deeper when you want.</p>
+
+  <div class="steps-strip">
+    <div><b>1 Stack</b>Calibrate, align, combine</div>
+    <div><b>2 Prepare</b>Hot pixels, debayer, crop</div>
+    <div><b>3 Background</b>Remove light pollution</div>
+    <div><b>4 Colour</b>Neutral sky, white balance</div>
+    <div><b>5 Stretch</b>Make it visible</div>
+    <div><b>6 Finish</b>Stars, noise, detail, export</div>
+  </div>
+
+  <h3>Contents</h3>
+  <div class="toc">
+    <div><span class="n">0</span>Install and first launch</div>
+    <div><span class="n">·</span>The window at a glance</div>
+    <div><span class="n">1</span>Stack: from raw frames to a master</div>
+    <div><span class="n">2</span>Prepare: clean up the master</div>
+    <div><span class="n">3</span>Background: remove light pollution</div>
+    <div><span class="n">4</span>Colour: neutral sky and true colour</div>
+    <div><span class="n">5</span>Stretch: make it visible</div>
+    <div><span class="n">6</span>Finish: noise, stars, detail, export</div>
+    <div><span class="n">·</span>Recipes for common targets</div>
+    <div><span class="n">·</span>Troubleshooting and reporting bugs</div>
+  </div>
+
+  <h3>Install</h3>
+  <table>
+    <tr><th style="width:22%">System</th><th>Steps</th></tr>
+    <tr><td>macOS 11 or later<br>(Apple Silicon and Intel)</td><td>Open the <code>.dmg</code> and drag DarkField into Applications. The beta is not notarised, so the first launch is blocked: Control-click DarkField → <b>Open</b> → <b>Open</b>. On macOS 15 or later, try to open it once, then use System Settings → Privacy &amp; Security → <b>Open Anyway</b>.</td></tr>
+    <tr><td>Windows 10 / 11<br>(64-bit)</td><td>Unzip the whole folder somewhere you can write, such as <code>Documents\DarkField</code>, and run <code>DarkField.exe</code>. SmartScreen warns because the beta is unsigned: <b>More info</b> → <b>Run anyway</b>. To uninstall, delete the folder.</td></tr>
+  </table>
+  <div class="warn"><strong>Beta software</strong>Always work on copies of your data. DarkField writes edits only when you choose <b>Save as…</b> or <b>Export</b>; check where the save dialog points before you click Save. Beta builds may change behaviour between releases.</div>
+
+  <h3>Files DarkField reads</h3>
+  <p>Camera raw (Canon CR2, Nikon NEF, Sony ARW, Fujifilm RAF and DNG), FITS, XISF, TIFF, PNG, JPEG, and SER videos from planetary cameras. <b>Save as…</b> writes XISF, FITS (32-bit float) or TIFF (16-bit or 32-bit float); <b>Export for sharing</b> writes JPEG, PNG or TIFF.</p>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><h2>The window at a glance</h2></div>
+  <figure><img src="img/welcome.jpg" alt="Welcome screen"><figcaption>The welcome screen. Choose <b>Stack raw frames</b> if you have a night's worth of exposures, or <b>Open an image</b> for a stack you already made.</figcaption></figure>
+  <table>
+    <tr><th style="width:26%">Area</th><th>What it does</th></tr>
+    <tr><td><b>Workflow rail</b> (left)</td><td>The six steps. Click any step at any time; the numbers are a suggested order, not a lock.</td></tr>
+    <tr><td><b>Step panel</b> (middle)</td><td>Cards for the current step. Each card has one main button. <b>Advanced</b> opens the expert settings.</td></tr>
+    <tr><td><b>Image</b> (right)</td><td>Your picture, fitted to the window. Some cards ask you to drag a box on the image (a crop, a sky sample, an area to protect); the box colour matches the card.</td></tr>
+    <tr><td><b>Top bar</b></td><td><b>Screen stretch</b> brightens the preview only (your data is unchanged). <b>Open…</b>, <b>Save as…</b>, Home, About, <b>Undo</b>, <b>Redo</b>.</td></tr>
+    <tr><td><b>Status bar</b></td><td>The last message, a progress bar and <b>Cancel</b> for long jobs, <b>Log</b> (every message) and <b>History</b> (every edit, replayable).</td></tr>
+    <tr><td><b>Linear / Stretched chip</b></td><td>Tells you whether the data is still linear (straight from the camera) or already stretched. Many tools need linear data; the chip and the card warnings keep you on track.</td></tr>
+  </table>
+  <div class="tip"><strong>Shortcuts</strong><kbd>Cmd/Ctrl+O</kbd> open · <kbd>Cmd/Ctrl+S</kbd> save · <kbd>Cmd/Ctrl+Z</kbd> undo · <kbd>Cmd/Ctrl+Shift+Z</kbd> redo. Every edit can be undone, so experiment freely.</div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="n">1</span><h2>Stack</h2><span class="what">Calibrate, align, combine</span></div>
+  <p class="lede">Stacking averages many short exposures into one clean <i>master</i>. Noise drops with every frame you add, while satellites, planes and hot pixels are rejected.</p>
+  <figure><img src="img/stack.jpg" alt="Stack step"><figcaption>Six Rosette Nebula raws added as lights. The primary button shows how many frames will be stacked.</figcaption></figure>
+
+  <h3>Your frames</h3>
+  <p>Click <b>Add files</b> next to each frame type. You can select many files at once in the file dialog (click the first, Shift-click the last). The list a file is in sets its type:</p>
+  <table>
+    <tr><th style="width:18%">Type</th><th>What to shoot</th><th style="width:30%">Why</th></tr>
+    <tr><td><b>Lights</b></td><td>Your exposures of the target.</td><td>Required.</td></tr>
+    <tr><td><b>Darks</b></td><td>Same exposure time and temperature as the lights, lens capped.</td><td>Removes thermal glow and hot pixels.</td></tr>
+    <tr><td><b>Flats</b></td><td>An evenly lit field (sky at dusk, a light panel), same focus and filter.</td><td>Removes dust shadows and vignetting.</td></tr>
+    <tr><td><b>Bias</b></td><td>The shortest possible exposure, lens capped.</td><td>Removes the sensor's read-out offset.</td></tr>
+  </table>
+  <p>Only lights are required. <b>Saves to</b> shows where the masters go (a folder next to your lights unless you <b>Change folder</b>). <b>Check plan</b> shows how DarkField grouped your frames (by size, filter, exposure, gain and target), with an estimate of memory and temporary disk use.</p>
+
+  <h3>Start, cancel and resume</h3>
+  <p>Click <b>Stack N frames</b>. Progress appears in the status bar and the Log. <b>Cancel</b> stops after the current frame. If a run stops part-way (cancelled, crashed, or the computer slept), the button becomes <b>Resume stacking</b>: finished calibration and masters are reused, so it picks up where it left off. <b>Start over</b> ignores the earlier run.</p>
+  <figure><img src="img/resume.jpg" alt="Resume stacking"><figcaption>After a cancelled run: <b>Resume stacking</b> reuses the finished work; <b>Start over</b> redoes everything.</figcaption></figure>
+  <p>Each run writes a log file to <code>logs/</code> in the output folder, recording every frame's measurements and any frame that was rejected and why.</p>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="n">1</span><h2>Stack: fine-tune</h2><span class="what">Advanced settings</span></div>
+  <p class="lede">The defaults suit most data. Open <b>Fine-tune stacking → Advanced</b> when you want control. Hover any control for a one-line explanation.</p>
+  <div class="pair">
+    <figure><img src="img/align.jpg" alt="Alignment tab"><figcaption><b>Alignment</b>: transform model, interpolation, star matching, ringing limit, lens-distortion correction.</figcaption></figure>
+    <figure><img src="img/reject.jpg" alt="Rejection tab"><figcaption><b>Rejection</b>: how outliers (satellites, planes, cosmic rays) are removed, including large-scale trails.</figcaption></figure>
+  </div>
+  <table>
+    <tr><th style="width:18%">Tab</th><th>Use it when</th></tr>
+    <tr><td><b>Alignment</b></td><td><b>Correct lens distortion</b> helps wide-field lenses whose corners don't line up. <b>Limit ringing</b> stops dark rings around bright stars with sharp interpolations. <b>Rescue frames without matched stars</b> aligns cloudy or very sparse frames by image correlation.</td></tr>
+    <tr><td><b>Rejection</b></td><td>Pick the method by frame count (Winsorized sigma is a good default from about 10 frames). Turn on <b>large-scale rejection</b> for wide satellite or plane trails. <b>Combine with</b> mean (best signal-to-noise), median, or biweight (robust).</td></tr>
+    <tr><td><b>Normalisation</b></td><td>How frames are matched in brightness before combining. <b>Local normalisation</b> also matches each frame's gradients: useful when the Moon or town glow moved during the night.</td></tr>
+    <tr><td><b>Output</b></td><td><b>If values leave 0–1</b>: keep the background level (recommended). <b>Allow frames of different sizes</b> for mixed cameras or crops. <b>Fast integration</b> for very large groups. <b>Also make a drizzled master</b> (see below).</td></tr>
+    <tr><td><b>Grading</b></td><td>Scores each frame on star sharpness, roundness and noise, weights the good ones more and can drop the worst.</td></tr>
+    <tr><td><b>Cosmetic</b></td><td>Fixes hot and cold pixels in every calibrated frame.</td></tr>
+    <tr><td><b>Calibration</b></td><td><b>Colour reconstruction</b> for colour cameras (VNG recommended), dark scaling, and the memory limit.</td></tr>
+  </table>
+
+  <h3>Drizzle</h3>
+  <figure><img src="img/drizzle.jpg" alt="Drizzle options"><figcaption>Output tab with <b>also make a drizzled master</b> turned on.</figcaption></figure>
+  <p>Drizzle rebuilds a sharper master from dithered frames: frames whose pointing moved by a few pixels between exposures. Choose <b>2×</b> when your stars are small (under about 2.5 pixels wide) and you have 20 or more dithered frames; it needs about 4× the memory. <b>1×</b> keeps the size and is especially good for colour cameras, because each pixel uses only its own colour. DarkField writes the drizzled master next to the regular one, plus a weight map showing coverage.</p>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="n">2</span><h2>Prepare</h2><span class="what">Hot pixels, stripes, debayer, crop</span></div>
+  <p class="lede">Clean up the stacked image before any colour or brightness work.</p>
+  <figure><img src="img/prepare.jpg" alt="Prepare step"><figcaption>The Prepare step on the Rosette Nebula stack.</figcaption></figure>
+  <div class="card"><h3 class="ch">Fix hot pixels</h3><p>Replaces single hot or cold pixels and bad columns with their neighbours. Use on calibrated data, before debayer. Lower the threshold to catch more.</p></div>
+  <div class="card"><h3 class="ch">Remove line patterns</h3><p>Removes faint vertical (<b>Columns</b>) or horizontal (<b>Rows</b>) stripes from the sensor read-out, common with some CMOS cameras. Use on calibrated, linear data. Stars and the black stacking border are left alone.</p></div>
+  <div class="card"><h3 class="ch">Make colour from a colour camera</h3><p>Colour cameras and DSLRs record a grey mosaic. This turns a single raw frame into RGB. <b>VNG</b> is sharpest with the least colour fringing; <b>Bilinear</b> is fastest; <b>Superpixel</b> halves the size but has no interpolation. The stacker does this for you automatically.</p></div>
+  <div class="card"><h3 class="ch">Crop the edges</h3><p><b>Auto-crop stacking edges</b> trims the ragged border left by alignment. Do it before removing gradients. Or drag a yellow box on the image and click <b>Crop to selection</b>.</p></div>
+  <div class="card"><h3 class="ch">Rotate, Resize, Extract SER frames</h3><p>Quarter turns and flips are lossless. Resize shows the result size before you apply it. SER extraction turns a planetary video into frames for stacking.</p></div>
+  <div class="pair">
+    <figure><img src="img/debayer.jpg" alt="Debayer"><figcaption>A raw CR2 frame after <b>Debayer</b> with VNG.</figcaption></figure>
+    <figure><img src="img/prepare_stripes.jpg" alt="Remove stripes"><figcaption>After <b>Remove stripes</b>: the border stays black.</figcaption></figure>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="n">3</span><h2>Background</h2><span class="what">Remove light pollution</span></div>
+  <p class="lede">Light pollution, the Moon and vignetting add a smooth glow that hides faint detail. Remove it while the data is still linear and before colour work.</p>
+  <figure><img src="img/background.jpg" alt="Background step"><figcaption>Choose <b>Glow</b> for light pollution and moonlight, or <b>Dark corners</b> for vignetting when you have no flats.</figcaption></figure>
+  <ol>
+    <li>If a large nebula or galaxy fills much of the frame, drag orange boxes over it to <b>protect</b> it, so it isn't mistaken for background.</li>
+    <li>Click <b>Remove gradient</b>.</li>
+    <li>Check the result. If the nebula looks dimmer, <b>Undo</b>, protect more of it and run again. <b>Open last background model</b> shows what was removed: it should be smooth and contain no nebula.</li>
+  </ol>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="n">4</span><h2>Colour</h2><span class="what">Neutral sky, true colour</span></div>
+  <p class="lede">Make the sky a neutral grey and the stars their true colours. Works on linear RGB data.</p>
+  <figure><img src="img/colour.jpg" alt="Colour step"><figcaption>The Colour step: channel levels, neutral sky, white balance and more.</figcaption></figure>
+  <div class="card"><h3 class="ch">Combine filter masters (mono camera)</h3><p>Pick your R, G, B (and L or narrowband) masters to build one colour image: LRGB, or narrowband palettes such as SHO and HOO.</p></div>
+  <div class="card"><h3 class="ch">Match channel levels</h3><p>Evens out the brightness of the three channels before colour work.</p></div>
+  <div class="card"><h3 class="ch">Neutral sky</h3><p>Drag a blue box over empty sky (no stars or nebula), then click <b>Neutralize background</b>.</p></div>
+  <div class="card"><h3 class="ch">White balance</h3><p><b>Balance from stars</b> makes the average star white. Or sample a region you know should be white.</p></div>
+  <div class="card"><h3 class="ch">Remove green cast, Fix magenta stars, Saturation</h3><p>Green is rare in deep-sky objects; remove a green cast after white balance. Fix magenta stars cleans narrowband star colours. Saturation can boost all colours or just one hue.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="n">5</span><h2>Stretch</h2><span class="what">Make it visible</span></div>
+  <p class="lede">Linear data looks almost black: the faint signal sits in the bottom few percent of the range. <b>Screen stretch</b> only previews it; this step brightens the real pixels.</p>
+  <div class="tip"><strong>Grainy sky?</strong>Run <b>Reduce noise</b> (step 6) before stretching: noise reduction works best on linear data.</div>
+  <figure><img src="img/stretch.jpg" alt="Stretch step"><figcaption>Sharpen stars first (linear only), then stretch.</figcaption></figure>
+  <div class="card"><h3 class="ch">Sharpen stars (do this first)</h3><p>Measures your stars and undoes blur from seeing and optics: smaller, rounder stars and crisper detail. Linear data only, so do it before stretching.</p></div>
+  <div class="card"><h3 class="ch">Smart stretch (recommended)</h3><p>Brightens faint detail while keeping stars small and colourful. Set <b>Background brightness</b> and click <b>Stretch</b>. Needs a clean background and balanced colour, so do steps 3 and 4 first.</p></div>
+  <div class="card"><h3 class="ch">Other stretches</h3><p><b>Auto</b> (one click), <b>Arcsinh</b> (keeps star colour), <b>Generalized hyperbolic</b> (fine control of where contrast goes), <b>Levels</b>, <b>Curves</b>, <b>Masked</b> (protects bright cores) and <b>Adaptive</b>.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><span class="n">6</span><h2>Finish</h2><span class="what">Noise, stars, detail, export</span></div>
+  <figure><img src="img/finish.jpg" alt="Finish step"><figcaption>The Finish step: noise reduction, contrast, cores, sharpening, masks and export.</figcaption></figure>
+  <h3>Reduce noise</h3>
+  <table>
+    <tr><th style="width:18%">Method</th><th>Best for</th></tr>
+    <tr><td><b>Multiscale</b></td><td>Fast, general purpose. A good first try. One strength slider; Advanced has a per-scale table.</td></tr>
+    <tr><td><b>TGV</b></td><td>The smoothest sky while keeping edges and stars. Takes about half a minute; it runs in the background with <b>Cancel</b> in the status bar. <b>Colour noise</b> controls blotchy colour separately.</td></tr>
+    <tr><td><b>Median</b></td><td>Gentle; good for removing small speckles without softening structure.</td></tr>
+    <tr><td><b>MURE</b></td><td>Mono-camera stacks. Uses a physical noise model, so it needs <b>calibrated</b> data and your camera's gain and read noise. <b>Read from the image header</b> fills in what the file records. If the result would be noisier, DarkField refuses and tells you why.</td></tr>
+  </table>
+  <figure style="width:120mm"><img src="img/tgv.jpg" alt="TGV result"><figcaption>TGV noise reduction on the Rosette stack: a smoother background with the nebula intact.</figcaption></figure>
+  <div class="card"><h3 class="ch">Bring out faint structure · Tame bright cores · Sharpen</h3><p>These work on the stretched image. Limit them to the nebula or galaxy with a range mask, and protect stars with an inverted star mask to avoid halos.</p></div>
+  <div class="card"><h3 class="ch">Fuzzy local contrast</h3><p>Strong local contrast for nebula structure. Reduce noise first and protect stars with a mask.</p></div>
+  <div class="card"><h3 class="ch">Add text</h3><p>Burns a label (a title, your signature, a pointer to an object) into the pixels. Undo removes it.</p></div>
+  <div class="card"><h3 class="ch">Shrink stars</h3><p>Makes stars smaller so the nebula stands out. Uses its own star mask.</p></div>
+  <div class="card"><h3 class="ch">Protect parts of the image (masks)</h3><p>Build a star mask or a range mask (a brightness interval), and invert it when needed. While a mask is active, edits apply only where it is white. The mask can be shown as a red overlay.</p></div>
+  <div class="card"><h3 class="ch">Combine and calculate</h3><p>Pixel formulas across images, such as blending a starless image with its stars.</p></div>
+  <div class="card"><h3 class="ch">Export for sharing</h3><p>Writes a JPEG or PNG (sRGB, 8-bit). Your working file stays at full precision; use <b>Save as…</b> for XISF, FITS or TIFF.</p></div>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><h2>Recipes</h2></div>
+  <h3>Colour camera or DSLR, emission nebula</h3>
+  <ol>
+    <li><b>Stack</b>: add lights, darks, flats and bias; stack. (Colour reconstruction is automatic.)</li>
+    <li><b>Prepare</b>: Auto-crop stacking edges.</li>
+    <li><b>Background</b>: protect the nebula, Remove gradient.</li>
+    <li><b>Colour</b>: Neutral sky (box on empty sky), Balance from stars, Remove green cast.</li>
+    <li><b>Stretch</b>: Sharpen stars, then Smart stretch.</li>
+    <li><b>Finish</b>: Reduce noise (TGV), Bring out faint structure with a range mask, Shrink stars, Export.</li>
+  </ol>
+  <h3>Mono camera, LRGB galaxy</h3>
+  <ol>
+    <li><b>Stack</b> all filters together: DarkField makes one master per filter.</li>
+    <li>Open the L master: <b>Prepare</b> crop, <b>Background</b>, Reduce noise (MURE or TGV), Sharpen stars, Stretch. Save.</li>
+    <li><b>Colour → Combine filter masters</b>: pick R, G, B and your processed L.</li>
+    <li>Continue with Colour, Stretch and Finish as above; use <b>Tame bright cores</b> on the galaxy centre.</li>
+  </ol>
+  <h3>Narrowband (SHO / HOO)</h3>
+  <ol>
+    <li>Stack each filter, then <b>Combine filter masters</b> with the SHO or HOO palette.</li>
+    <li><b>Balance narrowband palette</b> so no channel dominates, then <b>Fix magenta stars</b>.</li>
+  </ol>
+</section>
+
+<section class="chapter">
+  <div class="chapter-head"><h2>Troubleshooting</h2></div>
+  <table>
+    <tr><th style="width:36%">Symptom</th><th>Try</th></tr>
+    <tr><td>A button is greyed out</td><td>Read the orange line above it: the tool may need linear data, an RGB (or mono) image, or a box drawn on the image.</td></tr>
+    <tr><td>The image is almost black</td><td>It is still linear. Tick <b>Screen stretch</b> to preview, or stretch it in step 5.</td></tr>
+    <tr><td>A frame was dropped from the stack</td><td>Open the Log, or the run log in <code>logs/</code>: it names each rejected frame and the reason (too few stars, poor focus, clouds).</td></tr>
+    <tr><td>Stack runs out of memory</td><td>Lower the memory limit (Calibration tab) or turn on <b>fast integration</b> (Output tab). Check plan shows the estimate first.</td></tr>
+    <tr><td>Dark halos around stars after sharpening</td><td>Use an inverted star mask, or lower the strength. In Alignment, keep <b>limit ringing</b> on.</td></tr>
+    <tr><td>Nebula dimmer after background removal</td><td>Undo, protect the nebula with orange boxes, run again.</td></tr>
+    <tr><td>MURE says the image got noisier</td><td>Use a calibrated stack (bias and dark subtracted) and your camera's real gain and read noise, or use TGV instead.</td></tr>
+  </table>
+  <h3>Reporting a bug</h3>
+  <p>Include: the DarkField version (in the download file name), your OS and version, what you did step by step, what you expected, what happened (copy the text from the Log panel, or a screenshot), the input file type and camera, and whether it happens every time. The <b>History</b> panel lists every edit you made and is a great help.</p>
+  <p style="margin-top:10mm;color:var(--ink3);font-size:9pt">DarkField is free and open-source software, made for the astrophotography community. Cover image: the Rosette Nebula.</p>
+</section>
+
+</body>
+</html>
